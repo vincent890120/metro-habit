@@ -5,7 +5,7 @@ class MetroHabitDB extends Dexie {
   records!: Table<DailyRecord, string>
 
   constructor() {
-    super('metro-habit-v3')
+    super('metro-habit')
     this.version(1).stores({
       records: 'date, updatedAt'
     })

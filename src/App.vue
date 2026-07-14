@@ -93,7 +93,7 @@ onMounted(refresh)
   <div class="app-shell">
     <header class="hero">
       <div>
-        <span class="eyebrow">🚇 Metro Habit V3</span>
+        <span class="eyebrow">🚇 Metro Habit</span>
         <h1>每天进步一点</h1>
         <p>按真实训练过程逐组记录。全部达标后，自动计入当天完整打卡。</p>
       </div>
