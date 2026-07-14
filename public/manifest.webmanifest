@@ -1,0 +1,17 @@
+{
+  "name": "Metro Habit",
+  "short_name": "Metro Habit",
+  "description": "地铁通勤锻炼与个人习惯养成",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f6",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

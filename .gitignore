@@ -1,0 +1,14 @@
+node_modules/
+dist/
+
+# TypeScript build output and caches
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+src/**/*.js
+
+# Local editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
