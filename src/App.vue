@@ -55,10 +55,19 @@ async function changeValue(id: HabitId, delta: number): Promise<void> {
   const habit = habits.find(item => item.id === id)
   if (!habit) return
   const current = record.value.values[id] ?? 0
-  record.value.values[id] = Math.max(0, Math.min(habit.goal, current + delta))
-  await saveRecord(record.value)
-  await refresh()
-  showToast(`${habit.name}：${record.value.values[id]} / ${habit.goal} ${habit.unit}`)
+  const nextValue = Math.max(0, Math.min(habit.goal, current + delta))
+
+  try {
+    await saveRecord({
+      ...record.value,
+      values: { ...record.value.values, [id]: nextValue }
+    })
+    await refresh()
+    showToast(`${habit.name}：${nextValue} / ${habit.goal} ${habit.unit}`)
+  } catch (error) {
+    console.error('保存打卡记录失败', error)
+    showToast('保存失败，请检查浏览器存储权限后重试')
+  }
 }
 
 function showToast(message: string): void {

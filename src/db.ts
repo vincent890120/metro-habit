@@ -20,7 +20,16 @@ export async function getRecord(date: string): Promise<DailyRecord> {
 }
 
 export async function saveRecord(record: DailyRecord): Promise<void> {
-  await db.records.put({ ...record, updatedAt: Date.now() })
+  // IndexedDB cannot structured-clone Vue's nested reactive proxies. Build a
+  // plain record at the persistence boundary so a successful UI update always
+  // survives a reload.
+  const storedRecord: DailyRecord = {
+    date: record.date,
+    values: { ...record.values },
+    note: record.note,
+    updatedAt: Date.now()
+  }
+  await db.records.put(storedRecord)
 }
 
 export async function listRecords(): Promise<DailyRecord[]> {
